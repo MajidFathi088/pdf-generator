@@ -13,5 +13,8 @@ for index, row in df.iterrows():
     pdf.cell(200, 10, txt=row["Topic"], align="L", border=0, ln=1)
     pdf.line(10, 21, 200, 21)
 
+    for i in range(row["Pages"] - 1):
+        pdf.add_page()
+
 
 pdf.output('output.pdf')
